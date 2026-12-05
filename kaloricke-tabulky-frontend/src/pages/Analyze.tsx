@@ -32,7 +32,6 @@ export default function Analyze() {
     setAnalyzing(true)
     try {
       const analysis = await api.analyzePhoto(photo, note || undefined, false)
-      // Navigate to result with analysis state via sessionStorage
       sessionStorage.setItem('kt_analysis', JSON.stringify(analysis))
       sessionStorage.setItem('kt_photo_name', photo.name)
       navigate('/result')
@@ -44,41 +43,41 @@ export default function Analyze() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-      <div className="max-w-xl mx-auto space-y-6">
-        <header className="mb-2">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Odfotovať jedlo</h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-black p-4">
+      <div className="max-w-[430px] mx-auto space-y-5">
+        <header className="mb-1">
+          <h1 className="text-2xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Odfotovať jedlo</h1>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mt-0.5">
             Vyberte fotku z galérie alebo pořídite kamerou (FR-5). Voliteľná poznámka (FR-9).
           </p>
         </header>
 
         {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg text-sm">
+          <div className="bg-[#ffe5e5] dark:bg-[#ff453a]/10 border border-[#ff453a]/20 dark:border-[#ff453a]/30 text-[#ff453a] dark:text-[#ff453a] px-4 py-3 rounded-[16px] text-sm font-medium">
             {error}
           </div>
         )}
 
         {/* Photo upload area */}
         <div
-          className={`border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors ${
+          className={`border-2 border-dashed rounded-[24px] p-8 text-center cursor-pointer transition-all ${
             photo
-              ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-              : 'border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 hover:border-gray-400 dark:hover:border-gray-500'
+              ? 'border-[#007aff] bg-[#e8f4ff] dark:bg-[#007aff]/10'
+              : 'border-[#d1d1d6] dark:border-[#2c2c2e] bg-white dark:bg-[#1c1c1e] hover:border-[#86868b] dark:hover:border-[#4b4b4d]'
           }`}
           onClick={() => document.getElementById('file-input')?.click()}
         >
           {preview ? (
             <>
-              <img src={preview} alt="Nahraná fotka" className="max-w-full max-h-64 rounded-xl mx-auto object-cover border border-gray-200 dark:border-gray-700" />
-              <div className="mt-3">
+              <img src={preview} alt="Nahraná fotka" className="max-w-full max-h-64 rounded-[20px] mx-auto object-cover border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50" />
+              <div className="mt-4">
                 <button
                   onClick={() => {
                     setPhoto(null)
                     setPreview(null)
-                    URL.revokeObjectURL(preview as string)
+                    if (preview) URL.revokeObjectURL(preview)
                   }}
-                  className="text-sm text-red-600 dark:text-red-400 hover:underline"
+                  className="text-sm text-[#ff453a] dark:text-[#ff453a] hover:underline font-medium"
                 >
                   Odstrániť fotku
                 </button>
@@ -86,10 +85,10 @@ export default function Analyze() {
             </>
           ) : (
             <>
-              <div className="text-4xl mb-3">📷</div>
-              <p className="text-gray-600 dark:text-gray-300 text-sm mb-2">Vybrať fotku jedla</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Max 10 MB · JPEG / PNG / WebP / HEIK (FR-4, FR-6)
+              <div className="text-4xl mb-3 opacity-60">📷</div>
+              <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mb-1">Vybrať fotku jedla</p>
+              <p className="text-[11px] text-[#86868b] dark:text-[#4b4b4d]">
+                Max 10 MB · JPEG / PNG / WebP / HEIC (FR-4, FR-6)
               </p>
               <input
                 id="file-input"
@@ -104,8 +103,8 @@ export default function Analyze() {
         </div>
 
         {/* Optional note (FR-9) */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[20px] p-4 border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <label className="block text-[12px] font-medium text-[#1d1d1f] dark:text-white mb-2 tracking-tight">
             Poznámka (voliteľné) — FR-9
           </label>
           <textarea
@@ -113,17 +112,17 @@ export default function Analyze() {
             onChange={(e) => setNote(e.target.value)}
             placeholder="Napr. «s olejom», «bez cukru», «polovicu som nezjedol»"
             rows={3}
-            className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+            className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
           />
         </div>
 
         <button
           onClick={handleAnalyze}
           disabled={!photo || analyzing}
-          className={`w-full font-medium rounded-xl py-4 px-6 transition-colors ${
+          className={`w-full font-medium rounded-[20px] py-4 px-6 text-sm shadow-[0_10px_20px_rgba(0,122,255,0.2)] transition-all active:scale-[0.98] ${
             !photo
-              ? 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              : 'bg-purple-600 text-white hover:bg-purple-700 shadow-lg hover:shadow-xl'
+              ? 'bg-[#d1d1d6] dark:bg-[#2c2c2e] text-[#86868b] dark:text-[#4b4b4d] cursor-not-allowed'
+              : 'bg-[#007aff] text-white hover:bg-[#0066cc]'
           }`}
         >
           {analyzing ? 'Analyzujem… (FR-10)' : 'Analyzovať fotku'}
@@ -131,7 +130,7 @@ export default function Analyze() {
 
         <button
           onClick={() => window.history.back()}
-          className="w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium rounded-xl py-3 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+          className="w-full bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white font-medium rounded-[20px] py-3 text-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50 hover:bg-[#e5e5ea] dark:hover:bg-[#3a3a3c] transition-colors"
         >
           Späť na domov
         </button>

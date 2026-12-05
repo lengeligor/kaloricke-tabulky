@@ -29,7 +29,6 @@ export default function Weight() {
     }
   }
 
-  // 7-day moving average (FR-28, FR-29)
   const sorted = [...entries].sort((a, b) => a.measured_on.localeCompare(b.measured_on))
   const averages = sorted.map((_, i, arr) => {
     const start = Math.max(0, i - 6)
@@ -44,37 +43,37 @@ export default function Weight() {
     : 0
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-      <div className="max-w-xl mx-auto space-y-5">
-        <header className="mb-2">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Váha a trend (FR-28)</h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-black p-4">
+      <div className="max-w-[430px] mx-auto space-y-4">
+        <header className="mb-1">
+          <h1 className="text-2xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Váha a trend (FR-28)</h1>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mt-0.5">
             Pravidelný zápis váhy pomáha sledovať pokrok. 7-dňový kĺzavý priemer.
           </p>
         </header>
 
         {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg text-sm">
+          <div className="bg-[#ffe5e5] dark:bg-[#ff453a]/10 border border-[#ff453a]/20 dark:border-[#ff453a]/30 text-[#ff453a] dark:text-[#ff453a] px-4 py-3 rounded-[16px] text-sm font-medium">
             {error}
           </div>
         )}
 
         {/* Latest weight + trend */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Aktuálna váha</h3>
-          <div className="flex items-baseline gap-2 mb-6">
-            <span className="text-5xl font-bold text-purple-600 dark:text-purple-400">
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Aktuálna váha</h3>
+          <div className="flex items-baseline gap-2 mb-5">
+            <span className="text-5xl font-bold text-[#007aff]">
               {latest ? latest.kg : '--'} kg
             </span>
             {latest && trend !== 0 && (
-              <span className={`text-lg font-medium ${trend < 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}>
+              <span className={`text-lg font-medium ${trend < 0 ? 'text-[#32d74b]' : 'text-[#ff453a]'}`}>
                 {trend < 0 ? '↓' : '↑'} {Math.abs(trend).toFixed(1)} kg/týždeň
               </span>
             )}
           </div>
           {trend !== 0 && Math.abs(trend) > 1 && (
-            <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
-              <p className="text-sm text-amber-700 dark:text-amber-300">
+            <div className="bg-[#fff9e6] dark:bg-[#ff453a]/10 border border-[#ff9f0a]/30 dark:border-[#ff453a]/30 rounded-[16px] p-3">
+              <p className="text-[11px] text-[#8a5a00] dark:text-[#ff9f0a] font-medium">
                 ⚠️ Rýchle tempo zmeny váhy ({trend > 0 ? 'nárast' : 'úbytok'}). Konzultujte s odborníkom (FR-29).
               </p>
             </div>
@@ -82,15 +81,15 @@ export default function Weight() {
         </div>
 
         {/* Add weight form */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Zápis váhy</h3>
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Zápis váhy</h3>
           <form onSubmit={handleAdd} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <input
                 type="date"
                 value={newDate}
                 onChange={(e) => setNewDate(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] outline-none text-sm"
               />
               <input
                 type="number"
@@ -100,23 +99,23 @@ export default function Weight() {
                 value={newWeight}
                 onChange={(e) => setNewWeight(e.target.value)}
                 placeholder="kg"
-                className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                className="px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] outline-none text-sm"
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-purple-600 text-white font-medium rounded-xl py-3 hover:bg-purple-700 transition-colors"
+              className="w-full bg-[#007aff] text-white font-medium rounded-[20px] py-3 text-sm shadow-[0_10px_20px_rgba(0,122,255,0.2)] hover:bg-[#0066cc] active:scale-[0.98] transition-all"
             >
               Uložiť váhu
             </button>
           </form>
         </div>
 
-        {/* Trend chart (simple SVG) */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Trend váhy (7-dňový priemer)</h3>
+        {/* Trend chart */}
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Trend váhy (7-dňový priemer)</h3>
           {averages.length === 0 ? (
-            <p className="text-gray-500 dark:text-gray-400 text-center py-8">Žiadne záznamy váhy.</p>
+            <p className="text-[#86868b] dark:text-[#8e8e93] text-center py-8">Žiadne záznamy váhy.</p>
           ) : (
             <div className="h-64 w-full flex items-end gap-1 px-2 pb-4">
               {averages.map((point, i) => {
@@ -125,18 +124,15 @@ export default function Weight() {
                 const h = maxAvg === minAvg ? 100 : ((point.avg - minAvg) / (maxAvg - minAvg)) * 100
                 const isLast = i === averages.length - 1
                 return (
-                  <div
-                    key={point.date}
-                    className="flex-1 flex flex-col items-center gap-1"
-                  >
+                  <div key={point.date} className="flex-1 flex flex-col items-center gap-1">
                     <div
-                      className={`w-full bg-purple-600 rounded-t-sm transition-all duration-500 ${isLast ? 'shadow-[0_0_10px_rgba(168,85,247,0.5)]' : ''}`}
-                      style={{ height: `${Math.max(h, 15)}%` }}
+                      className={`w-full bg-[#007aff] rounded-t-sm transition-all duration-500 ${isLast ? 'shadow-[0_0_10px_rgba(0,122,255,0.4)]' : ''}`}
+                      style={{ height: `${Math.max(h, 12)}%` }}
                     ></div>
-                    <span className={`text-[10px] ${isLast ? 'font-bold text-purple-600 dark:text-purple-400' : 'text-gray-400 dark:text-gray-500'}`}>
+                    <span className={`text-[10px] ${isLast ? 'font-bold text-[#007aff]' : 'text-[#86868b] dark:text-[#4b4b4d]'}`}>
                       {point.avg} kg
                     </span>
-                    <span className="text-[10px] text-gray-400 dark:text-gray-500">
+                    <span className="text-[10px] text-[#86868b] dark:text-[#4b4b4d]">
                       {new Date(point.date).toLocaleDateString('sk-SK', { day: 'numeric', month: 'short' })}
                     </span>
                   </div>

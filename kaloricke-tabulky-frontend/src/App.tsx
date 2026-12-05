@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import { Layout } from './components/Layout'
@@ -13,14 +13,14 @@ import Export from './pages/Export'
 function RequireAuth() {
   const { isAuthenticated } = useAuth()
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  return null
+  return <Outlet />
 }
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white">
+        <div className="min-h-screen bg-[#f2f2f7] dark:bg-[#000000] text-[#1d1d1f] dark:text-white">
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route element={<RequireAuth />}>

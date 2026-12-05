@@ -9,9 +9,9 @@ export function Layout() {
   if (!isAuthenticated) return <Outlet />
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white pt-16 pb-4">
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-black text-[#1d1d1f] dark:text-white pb-6">
       <Navbar user={user} onLogout={logout} onNavigate={navigate} />
-      <main className="max-w-xl mx-auto p-4 space-y-4">
+      <main className="max-w-[430px] mx-auto px-4 space-y-4">
         <Outlet />
       </main>
     </div>

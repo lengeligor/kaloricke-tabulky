@@ -31,7 +31,7 @@ export default function Export() {
   }
 
   const handleDelete = async () => {
-    if (!window.confirm('Naozaj chcete TRVALO vymazať všetky dáta vrátane fotiek? Toto nie je možné vrátiť späť.')) return
+    if (!window.confirm('Naozaj chcete TRVALO vymazať všetky dáta vrátane fotky? Toto nie je možné vrátiť späť.')) return
     if (!window.confirm('Potvrdzujete trvalé vymazanie všetkých údajov?')) return
     setDeleting(true)
     setMsg('')
@@ -47,47 +47,47 @@ export default function Export() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-      <div className="max-w-xl mx-auto space-y-5">
-        <header className="mb-2">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Dáta a súkromie (FR-34)</h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">Export, zálohovanie a trvalé vymazanie všetkých údajov.</p>
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-black p-4">
+      <div className="max-w-[430px] mx-auto space-y-4">
+        <header className="mb-1">
+          <h1 className="text-2xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Dáta a súkromie (FR-34)</h1>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mt-0.5">Export, zálohovanie a trvalé vymazanie všetkých údajov.</p>
         </header>
 
         {/* Export */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Export všetkých dát</h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Export všetkých dát</h3>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mb-4">
             Stiahnete si celú históriu jedál, váhy, profilu a cieľov vo formáte JSON. Môžete si ju uložiť ako zálohu.
           </p>
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="w-full bg-purple-600 text-white font-medium rounded-xl py-4 px-6 hover:bg-purple-700 disabled:opacity-60 transition-colors shadow-lg hover:shadow-xl"
+            className="w-full bg-[#007aff] text-white font-medium rounded-[20px] py-4 px-6 text-sm shadow-[0_10px_20px_rgba(0,122,255,0.2)] hover:bg-[#0066cc] disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
           >
             {exporting ? 'Exportujem…' : 'Stiahnuť JSON zálohu'}
           </button>
         </div>
 
         {/* Delete */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Trvalé vymazanie všetkých dát</h3>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Trvalé vymazanie všetkých dát</h3>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mb-4">
             Vymažú sa všetky záznamy jedál, váha, profily, ciele, uložené jedlá a fotky. Akcia je nevratná.
           </p>
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="w-full bg-red-600 text-white font-medium rounded-xl py-4 px-6 hover:bg-red-700 disabled:opacity-60 transition-colors shadow-lg hover:shadow-xl"
+            className="w-full bg-[#ff453a] text-white font-medium rounded-[20px] py-4 px-6 text-sm shadow-[0_10px_20px_rgba(255,69,58,0.2)] hover:bg:#d93b2f disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
           >
             {deleting ? 'Mazanie…' : 'Vymazať všetky dáta'}
           </button>
         </div>
 
         {msg && (
-          <div className={`p-4 rounded-xl text-sm font-medium ${
-            msg.includes('Chyba') ? 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400' :
-            'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300'
+          <div className={`p-4 rounded-[20px] text-sm font-medium ${
+            msg.includes('Chyba') ? 'bg-[#ffe5e5] dark:bg-[#ff453a]/10 border border-[#ff453a]/20 dark:border-[#ff453a]/30 text-[#ff453a] dark:text-[#ff453a]' :
+            'bg-[#e6f7ea] dark:bg-[#32d74b]/10 border border-[#32d74b]/20 dark:border-[#32d74b]/30 text-[#1e7e34] dark:text-[#32d74b]'
           }`}>
             {msg}
           </div>
@@ -96,7 +96,7 @@ export default function Export() {
         <div className="mt-6">
           <button
             onClick={() => navigate('/home')}
-            className="w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium rounded-xl py-3 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            className="w-full bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white font-medium rounded-[20px] py-3 text-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50 hover:bg-[#e5e5ea] dark:hover:bg-[#3a3a3c] transition-colors"
           >
             Späť na domov
           </button>

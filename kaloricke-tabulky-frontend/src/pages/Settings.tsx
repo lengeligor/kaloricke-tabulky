@@ -12,7 +12,6 @@ export default function Settings() {
 
   useEffect(() => {
     api.getProfile().then(setProfile)
-    // goal default loaded below
     setLoading(false)
   }, [])
 
@@ -51,87 +50,87 @@ export default function Settings() {
   }
 
   if (loading) {
-    return <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 flex items-center justify-center"><p>Načítavam…</p></div>
+    return <div className="min-h-screen bg-[#f2f2f7] dark:bg-black p-4 flex items-center justify-center"><p className="text-[#86868b] dark:text-[#8e8e93]">Načítavam…</p></div>
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4">
-      <div className="max-w-xl mx-auto space-y-5">
-        <header className="mb-2">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Nastavenia (FR-35)</h1>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">Ciele, jednotky, časová zóna, disclaimer.</p>
+    <div className="min-h-screen bg-[#f2f2f7] dark:bg-black p-4">
+      <div className="max-w-[430px] mx-auto space-y-4">
+        <header className="mb-1">
+          <h1 className="text-2xl font-bold text-[#1d1d1f] dark:text-white tracking-tight">Nastavenia (FR-35)</h1>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mt-0.5">Ciele, jednotky, časová zóna, disclaimer.</p>
         </header>
 
         {msg && (
-          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-3 rounded-lg text-sm">
+          <div className="bg-[#e6f7ea] dark:bg-[#32d74b]/10 border border-[#32d74b]/20 dark:border-[#32d74b]/30 text-[#1e7e34] dark:text-[#32d74b] px-4 py-3 rounded-[16px] text-sm font-medium">
             {msg}
           </div>
         )}
 
         {/* Daily goals */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Denné ciele (FR-18)</h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Denné ciele (FR-18)</h3>
+          <p className="text-[#86868b] dark:text-[#8e8e93] text-[13px] mb-4">
             Predvolené sa vypočítavaju z profilu a cieľa chudnutia (FR-37 až FR-40). Môžete ich ručne prepísať.
           </p>
           <form onSubmit={handleGoalSave} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Kalórie (kcal)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Kalórie (kcal)</label>
                 <input
                   type="number"
                   value={goal.kcal}
                   onChange={(e) => setGoal({ ...goal, kcal: parseInt(e.target.value) || 0 })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Bielkoviny (g)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Bielkoviny (g)</label>
                 <input
                   type="number"
                   value={goal.protein_g}
                   onChange={(e) => setGoal({ ...goal, protein_g: parseInt(e.target.value) || 0 })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 mt-2">
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Sacharidy (g)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Sacharidy (g)</label>
                 <input
                   type="number"
                   value={goal.carbs_g}
                   onChange={(e) => setGoal({ ...goal, carbs_g: parseInt(e.target.value) || 0 })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Tuky (g)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Tuky (g)</label>
                 <input
                   type="number"
                   value={goal.fat_g}
                   onChange={(e) => setGoal({ ...goal, fat_g: parseInt(e.target.value) || 0 })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
             </div>
-            <button type="submit" className="w-full bg-purple-600 text-white font-medium rounded-lg py-2 hover:bg-purple-700 transition-colors">
+            <button type="submit" className="w-full bg-[#007aff] text-white font-medium rounded-[20px] py-3 text-sm shadow-[0_10px_20px_rgba(0,122,255,0.2)] hover:bg-[#0066cc] active:scale-[0.98] transition-all">
               Uložiť ciele
             </button>
           </form>
         </div>
 
         {/* Profile */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Profil (FR-37)</h3>
+        <div className="bg-white dark:bg-[#1c1c1e] rounded-[28px] p-6 shadow-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50">
+          <h3 className="text-[13px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-4 tracking-tight uppercase">Profil (FR-37)</h3>
           <form onSubmit={handleProfileSave} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Pohlavie</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Pohlavie</label>
                 <select
                   value={profile?.sex || 'male'}
                   onChange={(e) => setProfile({ ...profile!, sex: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] outline-none text-sm"
                 >
                   <option value="male">Muž</option>
                   <option value="female">Žena</option>
@@ -139,11 +138,11 @@ export default function Settings() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Činnosť (FR-37)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Činnosť (FR-37)</label>
                 <select
                   value={String(profile?.activity_factor || 1.2)}
                   onChange={(e) => setProfile({ ...profile!, activity_factor: parseFloat(e.target.value) })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] outline-none text-sm"
                 >
                   <option value="1.2">Sedavé zamestnanie (1,2)</option>
                   <option value="1.375">Ľahko aktívny (1,375)</option>
@@ -154,34 +153,34 @@ export default function Settings() {
             </div>
             <div className="grid grid-cols-2 gap-3 mt-2">
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Výška (cm)</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Výška (cm)</label>
                 <input
                   type="number"
                   value={profile?.height_cm ?? ''}
                   onChange={(e) => setProfile({ ...profile!, height_cm: parseInt(e.target.value) || null })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Dátum narodenia</label>
+                <label className="block text-[11px] font-medium text-[#86868b] dark:text-[#8e8e93] mb-1.5 tracking-tight uppercase">Dátum narodenia</label>
                 <input
                   type="date"
                   value={profile?.birth_date || ''}
                   onChange={(e) => setProfile({ ...profile!, birth_date: e.target.value || null })}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 outline-none"
+                  className="w-full px-4 py-3 rounded-[16px] border border-[#d1d1d6] dark:border-[#2c2c2e] bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white focus:ring-2 focus:ring-[#007aff] focus:border-transparent outline-none transition-all text-sm"
                 />
               </div>
             </div>
-            <button type="submit" className="w-full bg-purple-600 text-white font-medium rounded-lg py-2 hover:bg-purple-700 transition-colors">
+            <button type="submit" className="w-full bg-[#007aff] text-white font-medium rounded-[20px] py-3 text-sm shadow-[0_10px_20px_rgba(0,122,255,0.2)] hover:bg-[#0066cc] active:scale-[0.98] transition-all">
               Uložiť profil
             </button>
           </form>
         </div>
 
-        {/* Disclaimer (FR-40) */}
-        <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5">
-          <h4 className="text-sm font-bold text-amber-800 dark:text-amber-200 mb-2">⚠️ Dôležité upozornenie (FR-40)</h4>
-          <ul className="text-xs text-amber-700 dark:text-amber-300 space-y-1 list-disc pl-4">
+        {/* Disclaimer */}
+        <div className="bg-[#fff9e6] dark:bg-[#ff453a]/10 border border-[#ff9f0a]/30 dark:border-[#ff453a]/30 rounded-[24px] p-5">
+          <h4 className="text-[12px] font-bold text-[#8a5a00] dark:text-[#ff9f0a] mb-2">⚠️ Dôležité upozornenie (FR-40)</h4>
+          <ul className="text-[11px] text-[#8a5a00] dark:text-[#ff9f0a] space-y-1 list-disc pl-4 leading-relaxed">
             <li>Táto aplikácia nie je lekárska pomôcka ani lekárska rada.</li>
             <li>Údaje z analýzy fotky sú odhady (typická chyba ±20–30 %).</li>
             <li>Bezpečnostné limity: denný cieľ nesmie klesnuť pod BMR. Pri BMI &lt; 18,5 chudnutie sa neponúka.</li>
@@ -192,7 +191,7 @@ export default function Settings() {
         <div className="mt-6">
           <button
             onClick={() => navigate('/home')}
-            className="w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium rounded-xl py-3 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            className="w-full bg-[#f2f2f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white font-medium rounded-[20px] py-3 text-sm border border-[#d1d1d6]/50 dark:border-[#2c2c2e]/50 hover:bg-[#e5e5ea] dark:hover:bg-[#3a3a3c] transition-colors"
           >
             Späť na domov
           </button>
