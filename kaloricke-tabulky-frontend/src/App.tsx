@@ -1,18 +1,45 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './context/AuthContext'
+import Login from './pages/Login'
+import { Layout } from './components/Layout'
+import Home from './pages/Home'
+import Analyze from './pages/Analyze'
+import Result from './pages/Result'
+import Diary from './pages/Diary'
+import Weight from './pages/Weight'
+import Settings from './pages/Settings'
+import Export from './pages/Export'
+
+function RequireAuth() {
+  const { isAuthenticated } = useAuth()
+  if (!isAuthenticated) return <Navigate to="/login" replace />
+  return null
+}
 
 export default function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Kalorické tabuľky</h1>
-      <p className="text-gray-600">PWA aplikácia na sledovanie príjmu kalorií</p>
-      <button
-        onClick={() => setCount((count) => count + 1)}
-        className="bg-purple-600 text-white px-4 py-2 rounded"
-      >
-        Count: {count}
-      </button>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white">
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<RequireAuth />}>
+              <Route element={<Layout />}>
+                <Route index element={<Navigate to="/home" replace />} />
+                <Route path="home" element={<Home />} />
+                <Route path="analyze" element={<Analyze />} />
+                <Route path="result" element={<Result />} />
+                <Route path="diary" element={<Diary />} />
+                <Route path="diary/:id" element={<Diary />} />
+                <Route path="weight" element={<Weight />} />
+                <Route path="settings" element={<Settings />} />
+                <Route path="export" element={<Export />} />
+                <Route path="*" element={<Navigate to="/home" replace />} />
+              </Route>
+            </Route>
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
